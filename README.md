@@ -39,3 +39,11 @@
 [12/03 16:26:33] epoch:[  1/1  ] train step:0    loss: 0.68158 lr: 0.050000 top1: 0.50000 ...
 [12/03 16:26:34] END epoch:1   train loss_avg: 1.47833 ...
 [12/03 16:26:34] training STGCN finished
+
+## 云端验证结果
+
+### 1. 带骨骼连线与分割掩码的可视化图
+![骨骼图](fake_1_vis.jpg)
+
+### 2. 训练终端输出
+![Loss截图](loss_screenshot.jpg)
