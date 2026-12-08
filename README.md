@@ -47,3 +47,13 @@
 
 ### 2. 训练终端输出
 ![Loss截图](loss_screenshot.jpg)
+
+## ☁️ 云端真实数据训练验证
+
+### 1. 真实骨骼点提取可视化
+已成功对真实的 UR Fall 数据集进行行人检测与关键点提取：
+![骨骼连线图](fall-01-cam0-rgb-045_vis.jpg)
+
+### 2. 真实 ST-GCN 训练日志
+在云端 Linux 环境下，使用真实提取的骨骼坐标跑通 10 个 Epoch，成功输出 Loss 和准确率指标（top1_avg），并保存最优模型权重：
+![训练日志截图](cloud_train_success.png)
