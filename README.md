@@ -1,4 +1,3 @@
-# PP-Human-Action-Recognition
 # PP-Human 行为识别（ST-GCN）全流程实战记录
 
 本项目记录了在纯 CPU 环境下，从零开始搭建 PaddlePaddle 环境，并跑通 PP-Human 异常行为识别（ST-GCN）完整训练管线（从真实视频抽帧到模型训练）的全过程。
@@ -33,6 +32,17 @@
 ### 第四阶段：ST-GCN 模型训练
 将真实提取的骨架数据输入模型，成功跑通 PaddleVideo 的 ST-GCN 训练流程。
 
+### 云端验证结果
+1. 真实骨骼点提取可视化
+已成功对真实的 UR Fall 数据集进行行人检测与关键点提取：
+https://fall-01-cam0-rgb-045_vis.jpg/
+
+2. 真实 ST-GCN 训练日志
+在云端 Linux 环境下，使用真实提取的骨骼坐标跑通 10 个 Epoch，成功输出 Loss 和准确率指标（top1_avg），并保存最优模型权重：
+https://cloud_train_success.png/
+
+(更多完整日志见 train_log.txt)
+
 **训练日志截取：**
 ```text
 [12/03 16:26:32] Training in fp32 mode.
@@ -40,20 +50,3 @@
 [12/03 16:26:34] END epoch:1   train loss_avg: 1.47833 ...
 [12/03 16:26:34] training STGCN finished
 
-## 云端验证结果
-
-### 1. 带骨骼连线与分割掩码的可视化图
-![骨骼图](fake_1_vis.jpg)
-
-### 2. 训练终端输出
-![Loss截图](loss_screenshot.jpg)
-
-## ☁️ 云端真实数据训练验证
-
-### 1. 真实骨骼点提取可视化
-已成功对真实的 UR Fall 数据集进行行人检测与关键点提取：
-![骨骼连线图](fall-01-cam0-rgb-045_vis.jpg)
-
-### 2. 真实 ST-GCN 训练日志
-在云端 Linux 环境下，使用真实提取的骨骼坐标跑通 10 个 Epoch，成功输出 Loss 和准确率指标（top1_avg），并保存最优模型权重：
-![训练日志截图](cloud_train_success.png)
